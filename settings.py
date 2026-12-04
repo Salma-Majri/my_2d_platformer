@@ -18,3 +18,11 @@ PLAYER_HEIGHT = 60
 PLAYER_SPEED = 5
 GRAVITY = 0.8
 JUMP_FORCE = -15
+
+
+# Coin settings
+COIN_SIZE = 15
+COIN_COLOR = (255, 215, 0) # Gold
+
+# UI / Font settings
+FONT_SIZE = 30

@@ -14,6 +14,9 @@ class Player(pygame.sprite.Sprite):
         self.gravity = GRAVITY
         self.jump_speed = JUMP_FORCE
         self.on_ground = False
+        
+        # Score tracker
+        self.score = 0
 
     def get_input(self):
         keys = pygame.key.get_pressed()
@@ -38,9 +41,9 @@ class Player(pygame.sprite.Sprite):
         self.rect.x += self.direction.x * self.speed
         for plat in platforms:
             if self.rect.colliderect(plat):
-                if self.direction.x > 0: # Moving right
+                if self.direction.x > 0:
                     self.rect.right = plat.left
-                elif self.direction.x < 0: # Moving left
+                elif self.direction.x < 0:
                     self.rect.left = plat.right
 
         # 2. Vertical movement and collision
@@ -48,14 +51,21 @@ class Player(pygame.sprite.Sprite):
         self.on_ground = False
         for plat in platforms:
             if self.rect.colliderect(plat):
-                if self.direction.y > 0: # Falling down
+                if self.direction.y > 0:
                     self.rect.bottom = plat.top
                     self.direction.y = 0
                     self.on_ground = True
-                elif self.direction.y < 0: # Jumping up into a platform underside
+                elif self.direction.y < 0:
                     self.rect.top = plat.bottom
                     self.direction.y = 0
 
-    def update(self, platforms):
+    def check_coin_collisions(self, coins):
+        # pygame.sprite.spritecollide automatically checks collisions and removes collected coins
+        collected_coins = pygame.sprite.spritecollide(self, coins, True)
+        if collected_coins:
+            self.score += len(collected_coins)
+
+    def update(self, platforms, coins):
         self.get_input()
         self.handle_collisions(platforms)
+        self.check_coin_collisions(coins)
