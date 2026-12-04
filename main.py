@@ -2,6 +2,7 @@ import pygame
 import sys
 from settings import *
 from player import Player
+from level import Level
 
 # Initialize Pygame
 pygame.init()
@@ -11,8 +12,9 @@ screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 pygame.display.set_caption(TITLE)
 clock = pygame.time.Clock()
 
-# Instantiate player and sprite group
-player = Player(100, 300)
+# Instantiate game objects
+player = Player(100, 380)
+level = Level()
 all_sprites = pygame.sprite.GroupSingle(player)
 
 # Main Game Loop
@@ -25,19 +27,19 @@ while running:
             pygame.quit()
             sys.exit()
         
-        # Check for jump input (Space, Up Arrow, or W)
+        # Jump event
         if event.type == pygame.KEYDOWN:
             if event.key in (pygame.K_SPACE, pygame.K_UP, pygame.K_w):
                 player.jump()
 
-    # 2. Game updates
-    all_sprites.update()
+    # 2. Game updates (passing platforms for collision checks)
+    player.update(level.platform_list)
 
     # 3. Drawing / Rendering
     screen.fill(BG_COLOR)  # Background
     
-    # Draw a temporary ground block at the bottom
-    pygame.draw.rect(screen, GROUND_COLOR, (0, SCREEN_HEIGHT - 50, SCREEN_WIDTH, 50))
+    # Draw platforms
+    level.draw(screen)
     
     # Draw player
     all_sprites.draw(screen)
