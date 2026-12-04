@@ -1,0 +1,20 @@
+# Screen dimensions
+SCREEN_WIDTH = 800
+SCREEN_HEIGHT = 600
+
+# Game settings
+FPS = 60
+TITLE = "2D Platformer Game"
+
+# Colors (RGB format)
+BG_COLOR = (30, 30, 40)
+WHITE = (255, 255, 255)
+GROUND_COLOR = (70, 130, 180)
+PLAYER_COLOR = (240, 230, 140)
+
+# Player settings
+PLAYER_WIDTH = 40
+PLAYER_HEIGHT = 60
+PLAYER_SPEED = 5
+GRAVITY = 0.8
+JUMP_FORCE = -15
