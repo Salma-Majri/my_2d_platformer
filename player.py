@@ -1,11 +1,20 @@
 import pygame
+import os
 from settings import *
 
 class Player(pygame.sprite.Sprite):
     def __init__(self, x, y):
         super().__init__()
-        self.image = pygame.Surface((PLAYER_WIDTH, PLAYER_HEIGHT))
-        self.image.fill(PLAYER_COLOR)
+        
+        image_path = os.path.join("assets", "images", "player.png")
+        if os.path.exists(image_path):
+            original_image = pygame.image.load(image_path).convert_alpha()
+            # Scale the image to our new bigger player size
+            self.image = pygame.transform.scale(original_image, (PLAYER_WIDTH, PLAYER_HEIGHT))
+        else:
+            self.image = pygame.Surface((PLAYER_WIDTH, PLAYER_HEIGHT))
+            self.image.fill(PLAYER_COLOR)
+
         self.rect = self.image.get_rect()
         self.rect.topleft = (x, y)
         
@@ -14,8 +23,6 @@ class Player(pygame.sprite.Sprite):
         self.gravity = GRAVITY
         self.jump_speed = JUMP_FORCE
         self.on_ground = False
-        
-        # Score tracker
         self.score = 0
 
     def get_input(self):
@@ -60,7 +67,6 @@ class Player(pygame.sprite.Sprite):
                     self.direction.y = 0
 
     def check_coin_collisions(self, coins):
-        # pygame.sprite.spritecollide automatically checks collisions and removes collected coins
         collected_coins = pygame.sprite.spritecollide(self, coins, True)
         if collected_coins:
             self.score += len(collected_coins)

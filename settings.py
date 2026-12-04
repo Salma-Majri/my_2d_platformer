@@ -13,11 +13,11 @@ GROUND_COLOR = (70, 130, 180)
 PLAYER_COLOR = (240, 230, 140)
 
 # Player settings
-PLAYER_WIDTH = 40
-PLAYER_HEIGHT = 60
-PLAYER_SPEED = 5
+PLAYER_WIDTH = 60
+PLAYER_HEIGHT = 80
+PLAYER_SPEED = 6        # Increased from 5 to 6
 GRAVITY = 0.8
-JUMP_FORCE = -15
+JUMP_FORCE = -17        # Increased jump strength (was -15)
 
 
 # Coin settings
